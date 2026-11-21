@@ -10,7 +10,7 @@
   const esc = (s) =>
     String(s).replace(
       /[&<>"]/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]
+      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
     );
 
   // ---------------------------------------------------------------- icons
@@ -44,6 +44,34 @@
     tailwindcss: "Tailwind",
     html5: "HTML",
     css: "CSS",
+    fastapi: "FastAPI",
+    flask: "Flask",
+    livewire: "Livewire",
+    phpunit: "PHPUnit",
+    jinja2: "Jinja2",
+    rest: "REST API",
+    websockets: "WebSockets",
+    reverb: "Reverb",
+    pandas: "Pandas",
+    numpy: "NumPy",
+    matplotlib: "Matplotlib",
+    seaborn: "Seaborn",
+    scikitlearn: "Scikit-learn",
+    xgboost: "XGBoost",
+    tensorflow: "TensorFlow",
+    airflow: "Airflow",
+    mlflow: "MLflow",
+    streamlit: "Streamlit",
+    jwt: "JWT",
+    oauth2: "OAuth2",
+    rbac: "RBAC",
+    mvc: "MVC",
+    patterns: "Design Patterns",
+    gitlab: "GitLab",
+    maplibre: "MapLibre GL",
+    turf: "Turf.js",
+    agile: "Agile",
+    scrum: "Scrum",
   };
   const name = (k) => NAME[k] || window.ICONS[k]?.t || k;
   // near-white marks are drawn dark so they read on the light theme
@@ -55,11 +83,13 @@
   // wordmark logos: cropped viewBox so they render wide instead of tiny in a square
   const WIDE = { odoo: "0 8.2 24 7.6" };
   function icon(k, raw = false) {
-    if (BADGE[k]) return `<span class="tb" style="background:${BADGE[k][1]}">${BADGE[k][0]}</span>`;
+    if (BADGE[k])
+      return `<span class="tb" style="background:${BADGE[k][1]}">${BADGE[k][0]}</span>`;
     if (UI_ICONS[k])
       return `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="${UI_ICONS[k]}"/></svg>`;
     const i = window.ICONS[k];
-    if (!i) return `<span class="tb">${esc(k.slice(0, 2).toUpperCase())}</span>`;
+    if (!i)
+      return `<span class="tb">${esc(k.slice(0, 2).toUpperCase())}</span>`;
     return `<svg viewBox="${WIDE[k] || "0 0 24 24"}" ${WIDE[k] ? "data-wide " : ""}aria-hidden="true"><path fill="${raw ? "#" + i.h : colorOf(i.h)}" d="${i.p}"/></svg>`;
   }
   const chip = (k) => `<span class="chip">${icon(k)}${esc(name(k))}</span>`;
@@ -67,14 +97,14 @@
   // ---------------------------------------------------------------- render content
   const NAV = [
     ["About", "#about"],
-    ["DockHosting", "#dockhosting"],
+    ["MAINTORA", "#dockhosting"],
     ["Experience", "#experience"],
     ["Work", "#work"],
     ["Skills", "#skills"],
   ];
   $("#nav-links").innerHTML = NAV.map(
     ([t, h]) =>
-      `<a href="${h}" class="nav-link rounded-full px-3.5 py-2 text-xs text-ink/60 transition hover:text-ink" data-hover>${t}</a>`
+      `<a href="${h}" class="nav-link rounded-full px-3.5 py-2 text-xs text-ink/60 transition hover:text-ink" data-hover>${t}</a>`,
   ).join("");
   $("#status").textContent = P.status;
   $("#tagline").textContent = P.tagline;
@@ -83,7 +113,9 @@
     a.href = P.links.cv;
     a.classList.remove("hidden");
   }
-  $("#about-text").innerHTML = P.about.map((t) => `<p data-reveal>${esc(t)}</p>`).join("");
+  $("#about-text").innerHTML = P.about
+    .map((t) => `<p data-reveal>${esc(t)}</p>`)
+    .join("");
 
   const techCount = new Set([
     ...D.skills.flatMap((g) => g.items),
@@ -97,35 +129,35 @@
   ];
   $("#stats").innerHTML = STATS.map(
     ([n, s, l]) =>
-      `<div class="card p-5" data-reveal><p class="font-display text-4xl font-semibold tracking-tight"><span data-count="${n}">0</span><span class="text-teal-600">${s}</span></p><p class="mt-1 text-xs text-ink/45">${l}</p></div>`
+      `<div class="card p-5" data-reveal><p class="font-display text-4xl font-semibold tracking-tight"><span data-count="${n}">0</span><span class="text-teal-600">${s}</span></p><p class="mt-1 text-xs text-ink/45">${l}</p></div>`,
   ).join("");
   $("#langs").innerHTML = P.languages
     .map(
       (l) =>
-        `<div><div class="mb-2 flex justify-between text-sm"><span>${l.name}</span><span class="font-mono text-xs text-ink/45">${l.level}</span></div><div class="bar"><i style="--w:${l.value}%"></i></div></div>`
+        `<div><div class="mb-2 flex justify-between text-sm"><span>${l.name}</span><span class="font-mono text-xs text-ink/45">${l.level}</span></div><div class="bar"><i style="--w:${l.value}%"></i></div></div>`,
     )
     .join("");
   $("#soft").innerHTML = P.softSkills
     .map(
       (s) =>
-        `<li class="flex items-center gap-2"><span class="text-teal-600">✦</span>${esc(s)}</li>`
+        `<li class="flex items-center gap-2"><span class="text-teal-600">✦</span>${esc(s)}</li>`,
     )
     .join("");
   $("#interests").innerHTML = P.interests
     .map(
       (s) =>
-        `<li class="flex items-center gap-2"><span class="text-teal-600 [&>svg]:h-4 [&>svg]:w-4">${icon(s.icon)}</span>${esc(s.name)}</li>`
+        `<li class="flex items-center gap-2"><span class="text-teal-600 [&>svg]:h-4 [&>svg]:w-4">${icon(s.icon)}</span>${esc(s.name)}</li>`,
     )
     .join("");
 
-  // DockHosting
+  // Featured build
   const DH = D.dockhosting;
   $("#dh-kicker").textContent = DH.kicker;
   $("#dh-summary").textContent = DH.summary;
   $("#dh-points").innerHTML = DH.points
     .map(
       (p) =>
-        `<li class="flex gap-3 text-ink/75" data-reveal><span class="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-teal-400"></span><span>${esc(p).replace(/`([^`]+)`/g, '<code class="rounded bg-ink/10 px-1.5 py-0.5 font-mono text-[13px] text-teal-700">$1</code>')}</span></li>`
+        `<li class="flex gap-3 text-ink/75" data-reveal><span class="mt-[9px] h-1.5 w-1.5 flex-none rounded-full bg-teal-400"></span><span>${esc(p).replace(/`([^`]+)`/g, '<code class="rounded bg-ink/10 px-1.5 py-0.5 font-mono text-[13px] text-teal-700">$1</code>')}</span></li>`,
     )
     .join("");
   $("#dh-stack").innerHTML = DH.stack.map(chip).join("");
@@ -140,10 +172,10 @@
       <aside class="lg:sticky lg:top-28 lg:self-start" data-reveal>
         <p class="font-mono text-xs uppercase tracking-[0.2em] text-teal-700">${esc(e.period)}</p>
         <p class="mt-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink/40">${esc(e.type)} · ${esc(e.duration)}</p>
-        <div class="mt-6 inline-flex h-14 items-center rounded-xl bg-white px-4 shadow-lg shadow-black/10"><img src="${esc(e.logo)}" alt="${esc(e.company)} logo" class="h-8 w-auto" /></div>
+        <div class="mt-6 inline-flex h-14 items-center rounded-xl bg-card px-4 shadow-lg shadow-black/10"><img src="${esc(e.logo)}" alt="${esc(e.company)} logo" class="h-8 w-auto" /></div>
         <h3 class="mt-6 font-display text-3xl font-semibold leading-tight tracking-tight">${esc(e.role)}</h3>
         <p class="mt-2 text-ink/50">${esc(e.company)} — ${esc(e.place)}</p>
-        ${e.badge ? `<span class="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#714B67]">${icon(e.badge, true)}<span class="border-l border-black/10 pl-2">Built on ${esc(name(e.badge))}</span></span>` : ""}
+        ${e.badge ? `<span class="mt-5 inline-flex items-center gap-2 rounded-full bg-card px-3.5 py-1.5 text-xs font-semibold text-[#714B67]">${icon(e.badge, true)}<span class="border-l border-black/10 pl-2">Built on ${esc(name(e.badge))}</span></span>` : ""}
       </aside>
       <div class="card mt-8 overflow-hidden lg:mt-0" data-reveal>
         <figure class="shot">
@@ -156,14 +188,14 @@
           <div class="mt-9 grid gap-8 md:grid-cols-3">${e.sections
             .map(
               ([t, pts]) => `
-            <div><p class="label !text-teal-700/80">${esc(t)}</p><ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink/65">${pts.map((p) => `<li class="flex gap-2.5"><span class="mt-[7px] h-1 w-1 flex-none rounded-full bg-teal-400"></span>${esc(p)}</li>`).join("")}</ul></div>`
+            <div><p class="label !text-teal-700/80">${esc(t)}</p><ul class="mt-4 space-y-3 text-sm leading-relaxed text-ink/65">${pts.map((p) => `<li class="flex gap-2.5"><span class="mt-[7px] h-1 w-1 flex-none rounded-full bg-teal-400"></span>${esc(p)}</li>`).join("")}</ul></div>`,
             )
             .join("")}
           </div>
           <div class="mt-7 flex flex-wrap gap-2 border-t border-ink/5 pt-7">${e.stack.map(chip).join("")}</div>
         </div>
       </div>
-    </article>`
+    </article>`,
     )
     .join("");
 
@@ -223,7 +255,7 @@
         <div class="mt-5 flex flex-wrap gap-1.5">${p.stack.map(chip).join("")}</div>
         ${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener" class="mt-5 inline-block font-mono text-xs text-teal-700 hover:underline" data-hover>Source code →</a>` : ""}
       </div>
-    </article>`
+    </article>`,
     )
     .join("");
 
@@ -235,10 +267,12 @@
     ["apps", "Apps & Games"],
   ];
   const countOf = (c) =>
-    c === "all" ? D.projects.length : D.projects.filter((p) => p.cat.includes(c)).length;
+    c === "all"
+      ? D.projects.length
+      : D.projects.filter((p) => p.cat.includes(c)).length;
   $("#filters").innerHTML = FILTERS.map(
     ([c, t], i) =>
-      `<button class="filter-btn ${i ? "" : "on"}" data-f="${c}" data-hover>${t} <span class="ml-1 font-mono text-[10px] opacity-60">${countOf(c)}</span></button>`
+      `<button class="filter-btn ${i ? "" : "on"}" data-f="${c}" data-hover>${t} <span class="ml-1 font-mono text-[10px] opacity-60">${countOf(c)}</span></button>`,
   ).join("");
   $("#filters").addEventListener("click", (e) => {
     const b = e.target.closest("[data-f]");
@@ -259,7 +293,7 @@
             easing: "cubic-bezier(.16,1,.3,1)",
             delay: (i % 6) * 40,
             fill: "backwards",
-          }
+          },
         );
       }
     });
@@ -273,7 +307,7 @@
       <p class="label">${esc(g.group)}</p>
       <div class="mt-4 flex flex-wrap gap-1.5">${g.items.map(chip).join("")}</div>
       ${g.extra ? `<p class="mt-3 text-xs text-ink/40">${esc(g.extra)}</p>` : ""}
-    </div>`
+    </div>`,
     )
     .join("");
   const rings = [
@@ -282,23 +316,36 @@
       dur: 70,
       items: [
         "react",
-        "nextdotjs",
+        "laravel",
+        "javascript",
         "typescript",
         "tailwindcss",
-        "vuedotjs",
-        "flutter",
-        "dart",
-        "javascript",
-        "html5",
-        "figma",
+        "postgresql",
+        "python",
+        "flask",
+        "fastapi",
+        "php",
       ],
     },
     {
       size: 70,
       dur: 50,
-      items: ["csharp", "dotnet", "laravel", "php", "go", "nodedotjs", "python", "odoo"],
+      items: [
+        "docker",
+        "git",
+        "github",
+        "githubactions",
+        "linux",
+        "jira",
+        "figma",
+        "websockets",
+      ],
     },
-    { size: 42, dur: 32, items: ["postgresql", "mongodb", "redis", "docker", "githubactions"] },
+    {
+      size: 42,
+      dur: 32,
+      items: ["scikitlearn", "xgboost", "tensorflow", "pandas", "jwt", "redis"],
+    },
   ];
   $("#orbit").innerHTML = rings
     .map(
@@ -308,7 +355,7 @@
             const a = (i / r.items.length) * Math.PI * 2;
             return `<span class="ic" title="${esc(name(k))}" style="left:${50 + Math.cos(a) * 50}%;top:${50 + Math.sin(a) * 50}%;margin:-24px 0 0 -24px;animation-duration:${r.dur}s;${ri % 2 ? "animation-direction:normal" : ""}">${icon(k)}</span>`;
           })
-          .join("")}</div>`
+          .join("")}</div>`,
     )
     .join("");
 
@@ -318,16 +365,20 @@
   const logosOf = (e, h) =>
     e.logos
       .map((l) => plate(l, h))
-      .join(`<span class="font-display text-xl font-light text-ink/35">×</span>`);
+      .join(
+        `<span class="font-display text-xl font-light text-ink/35">×</span>`,
+      );
   const nowDot = `<span class="relative flex h-2 w-2"><span class="absolute h-full w-full animate-ping rounded-full bg-teal-400 opacity-70"></span><span class="relative h-2 w-2 rounded-full bg-teal-400"></span></span>`;
   const tag = (t) =>
-    window.ICONS[t] || BADGE[t] ? chip(t) : `<span class="chip !pl-3">${esc(t)}</span>`;
+    window.ICONS[t] || BADGE[t]
+      ? chip(t)
+      : `<span class="chip !pl-3">${esc(t)}</span>`;
   const yFrom = Math.min(...D.education.map((e) => e.from)),
     yTo = Math.max(...D.education.map((e) => e.to));
   const cities = [...new Set(D.education.map((e) => e.city))];
   const EDU_STATS = [
     [yTo - yFrom, "years of study", `${yFrom} → ${yTo}`],
-    [D.education.length, "schools", "lycée · faculty · YouCode"],
+    [D.education.length, "schools", "YouCode · UM6P · Safi"],
     [cities.length, "cities", cities.join(" → ")],
     [yTo, "graduation", "Full Stack Web & AI", true],
   ];
@@ -337,7 +388,7 @@
       <p class="font-display text-5xl font-semibold tracking-[-0.04em]">${plain ? n : `<span data-count="${n}">0</span>`}</p>
       <p class="mt-2 text-sm text-ink/70">${esc(l)}</p>
       <p class="mt-1 font-mono text-[11px] text-ink/35">${esc(sub)}</p>
-    </div>`
+    </div>`,
   ).join("");
   $("#edu").innerHTML = D.education
     .map(
@@ -358,7 +409,7 @@
           ${e.now ? `${nowDot}In progress · graduating ${e.to}` : `<span class="text-teal-600">✓</span>Completed · ${e.to - e.from} year${e.to - e.from > 1 ? "s" : ""}`}
         </div>
       </div>
-    </article>`
+    </article>`,
     )
     .join("");
 
@@ -368,17 +419,17 @@
     ["GitHub", P.links.github, icon("github")],
     ["LinkedIn", P.links.linkedin, icon("linkedin")],
     ["Email", `mailto:${P.email}`, icon("gmail")],
-    ["WhatsApp", `https://wa.me/${P.phone.replace(/\D/g, "")}`, icon("whatsapp")],
     [
-      "DockHosting",
-      P.links.dockhosting,
-      `<img src="assets/dockhosting-mark.png" alt="" class="h-[15px] w-[15px]">`,
+      "WhatsApp",
+      `https://wa.me/${P.phone.replace(/\D/g, "")}`,
+      icon("whatsapp"),
     ],
+    ["MAINTORA", P.links.dockhosting, icon("github")],
   ];
   $("#socials").innerHTML =
     SOC.map(
       ([t, h, ic]) =>
-        `<a href="${esc(h)}" target="_blank" rel="noopener" class="chip !px-4 !py-2 !text-sm transition hover:border-teal-400/60 hover:text-ink" data-magnetic data-hover>${ic}${t}</a>`
+        `<a href="${esc(h)}" target="_blank" rel="noopener" class="chip !px-4 !py-2 !text-sm transition hover:border-teal-400/60 hover:text-ink" data-magnetic data-hover>${ic}${t}</a>`,
     ).join("") +
     `<a href="tel:${P.phone.replace(/\s/g, "")}" class="chip !px-4 !py-2 !text-sm transition hover:border-teal-400/60 hover:text-ink" data-magnetic data-hover>${icon("phone")}${esc(P.phone)}</a>`;
   $("#copy-email").addEventListener("click", async () => {
@@ -407,7 +458,7 @@
     el.innerHTML = [...el.dataset.text]
       .map(
         (c, i) =>
-          `<span class="ch" style="--i:${i};--o:${line * 180}ms">${c === " " ? "&nbsp;" : c}</span>`
+          `<span class="ch" style="--i:${i};--o:${line * 180}ms">${c === " " ? "&nbsp;" : c}</span>`,
       )
       .join("");
   });
@@ -436,9 +487,9 @@
   function startScramble() {
     const el = $("#scramble"),
       words = [
-        "Full Stack & AI Developer",
-        "Building DockHosting",
-        "Backend · Frontend · Mobile",
+        "Full Stack Web & AI Developer",
+        "Building MAINTORA",
+        "Laravel · React · Python",
         "Ship it. Then improve it.",
       ],
       chars = "!<>-_\\/[]{}—=+*^?#01";
@@ -488,15 +539,18 @@
       ["cmd", "cat stack.txt"],
       [
         "out",
-        `<span class="text-ink/55">backend </span> C# · .NET · Laravel · Go · Node.js\n<span class="text-ink/55">frontend</span> React · Next.js · TypeScript · Vue\n<span class="text-ink/55">mobile  </span> Flutter · Dart\n<span class="text-ink/55">data    </span> PostgreSQL · MongoDB · Redis\n<span class="text-ink/55">ship    </span> Docker · GitHub Actions`,
+        `<span class="text-ink/55">backend </span> Laravel · FastAPI · Flask · Node.js\n<span class="text-ink/55">frontend</span> React · TypeScript · Tailwind · Livewire\n<span class="text-ink/55">data    </span> PostgreSQL · MySQL · Redis · Pandas\n<span class="text-ink/55">ai      </span> Scikit-learn · XGBoost · TensorFlow\n<span class="text-ink/55">ship    </span> Docker · GitHub Actions · Git`,
       ],
-      ["cmd", "dock deploy"],
+      ["cmd", "git push"],
       [
         "out",
-        `<span class="text-ink/45">→ Building image</span>\n<span class="text-teal-700">✓ Live at https://my-app.dockhosting.dev</span>`,
+        `<span class="text-ink/45">→ Pushing MAINTORA</span>\n<span class="text-teal-700">✓ Live at https://github.com/reda-guemry/MAINTORA</span>`,
       ],
       ["cmd", "echo $STATUS"],
-      ["out", `<span class="text-teal-700">${esc(P.status.toLowerCase())} ✦</span>`],
+      [
+        "out",
+        `<span class="text-teal-700">${esc(P.status.toLowerCase())} ✦</span>`,
+      ],
     ];
     let html = "",
       i = 0;
@@ -518,7 +572,8 @@
           html +
           prompt +
           `<span class="text-ink">${esc(text.slice(0, c))}</span><span class="caret"></span>`;
-        if (c++ < text.length) return setTimeout(type, REDUCED ? 0 : 45 + Math.random() * 60);
+        if (c++ < text.length)
+          return setTimeout(type, REDUCED ? 0 : 45 + Math.random() * 60);
         html += prompt + `<span class="text-ink">${esc(text)}</span>\n`;
         setTimeout(next, REDUCED ? 0 : 260);
       };
@@ -539,6 +594,10 @@
       my = -9999,
       running = true,
       t = 0;
+    const paperRgb = () =>
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--paper-rgb")
+        .trim() || "244 242 237";
     const resize = () => {
       dpr = Math.min(1.5, devicePixelRatio || 1);
       w = cv.clientWidth;
@@ -552,7 +611,7 @@
         y: Math.random() * h,
         a: Math.random() * 200,
       }));
-      ctx.fillStyle = "#f4f2ed";
+      ctx.fillStyle = `rgb(${paperRgb()})`;
       ctx.fillRect(0, 0, w, h);
     };
     const field = (x, y) =>
@@ -560,6 +619,7 @@
       Math.cos(y * 0.0031 - t * 0.12) * 1.5 +
       Math.sin((x + y) * 0.0012) * 1.2;
     addEventListener("resize", resize);
+    document.addEventListener("themechange", resize);
     addEventListener("pointermove", (e) => {
       const r = cv.getBoundingClientRect();
       mx = e.clientX - r.left;
@@ -573,7 +633,7 @@
     function step() {
       if (!running || REDUCED) return;
       t += 0.016;
-      ctx.fillStyle = "rgba(244,242,237,0.075)";
+      ctx.fillStyle = `rgba(${paperRgb().split(/\s+/).join(",")},0.075)`;
       ctx.fillRect(0, 0, w, h);
       ctx.lineWidth = 1;
       for (const p of parts) {
@@ -602,7 +662,13 @@
         p.x = nx;
         p.y = ny;
         p.a++;
-        if (p.x < -5 || p.x > w + 5 || p.y < -5 || p.y > h + 5 || p.a > 400 + Math.random() * 300) {
+        if (
+          p.x < -5 ||
+          p.x > w + 5 ||
+          p.y < -5 ||
+          p.y > h + 5 ||
+          p.a > 400 + Math.random() * 300
+        ) {
           p.x = Math.random() * w;
           p.y = Math.random() * h;
           p.a = 0;
@@ -613,9 +679,15 @@
     requestAnimationFrame(step);
   })();
 
-  // ---------------------------------------------------------------- DockHosting live demo (loops while visible)
+  // ---------------------------------------------------------------- Featured build live demo (loops while visible)
   (() => {
-    const PH = ["Queued", "Clone source", "Build image", "Start container", "Go live"];
+    const PH = [
+      "Queued",
+      "Clone source",
+      "Build image",
+      "Start container",
+      "Go live",
+    ];
     const rail = $("#dh-rail"),
       fill = $("#dh-fill"),
       title = $("#dh-title"),
@@ -625,16 +697,16 @@
       term = $("#dh-term");
     rail.innerHTML = PH.map(
       (l) =>
-        `<li class="flex flex-col items-center gap-2"><span class="node flex h-8 w-8 items-center justify-center rounded-full border-2 border-slate-200 bg-white text-xs text-slate-400 transition-all duration-300">•</span><span class="text-center text-[10px] font-semibold text-slate-400 transition-colors">${l}</span></li>`
+        `<li class="flex flex-col items-center gap-2"><span class="node flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink/15 bg-card text-xs text-ink/40 transition-all duration-300">•</span><span class="text-center text-[10px] font-semibold text-ink/40 transition-colors">${l}</span></li>`,
     ).join("");
     const nodes = $$(".node", rail),
       labels = $$("li > span:last-child", rail);
     const LOG = [
-      ["", "$ dock deploy"],
-      ["text-ink/45", "→ Detecting framework… Next.js"],
-      ["text-ink/45", "→ Building image"],
-      ["text-ink/45", "→ Provisioning container + SSL"],
-      ["text-teal-700", "✓ Live at https://my-app.dockhosting.dev"],
+      ["", "$ deploy maintora"],
+      ["text-ink/45", "→ Detecting stack… Laravel + React"],
+      ["text-ink/45", "→ Building containers"],
+      ["text-ink/45", "→ Provisioning services + SSL"],
+      ["text-teal-700", "✓ Live at https://github.com/reda-guemry/MAINTORA"],
     ];
     let visible = false,
       timer;
@@ -642,10 +714,14 @@
       nodes.forEach((n, i) => {
         const done = i < k || k >= PH.length,
           act = i === k && k < PH.length;
-        n.className = `node flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs transition-all duration-300 ${done ? "border-teal-500 bg-teal-500 text-white scale-100" : act ? "border-teal-500 bg-white text-teal-600 shadow-[0_0_0_5px_rgba(20,184,166,.18)]" : "border-slate-200 bg-white text-slate-400"}`;
-        n.innerHTML = done ? "✓" : act ? '<span class="inline-block animate-spin">◌</span>' : "•";
+        n.className = `node flex h-8 w-8 items-center justify-center rounded-full border-2 text-xs transition-all duration-300 ${done ? "border-teal-500 bg-teal-500 text-white scale-100" : act ? "border-teal-500 bg-card text-teal-600 shadow-[0_0_0_5px_rgba(20,184,166,.18)]" : "border-ink/15 bg-card text-ink/40"}`;
+        n.innerHTML = done
+          ? "✓"
+          : act
+            ? '<span class="inline-block animate-spin">◌</span>'
+            : "•";
         labels[i].className =
-          `text-center text-[10px] font-semibold transition-colors ${done || act ? "text-slate-900" : "text-slate-400"}`;
+          `text-center text-[10px] font-semibold transition-colors ${done || act ? "text-ink" : "text-ink/40"}`;
       });
       fill.style.width = `${Math.min(k, PH.length - 1) * 20}%`;
       const all = k >= PH.length;
@@ -653,7 +729,9 @@
         ? '<span class="text-emerald-600">●</span><span class="text-emerald-700">Your app is live</span>'
         : `<span class="text-teal-500">●</span>${PH[k]}…`;
       phase.textContent = all ? "Done" : `Phase ${k + 1} of ${PH.length}`;
-      card.style.background = all ? "#f6fdf9" : "#fff";
+      card.style.background = all
+        ? "rgb(var(--dh-live-rgb, 246 253 249))"
+        : "rgb(var(--card-rgb))";
       live.style.opacity = all ? 1 : 0;
     };
     const run = () => {
@@ -662,7 +740,7 @@
         typed = 0;
       setPhase(0);
       term.innerHTML = "";
-      const cmd = "dock deploy";
+      const cmd = "deploy maintora";
       const tick = () => {
         if (!visible) return;
         if (typed <= cmd.length) {
@@ -686,7 +764,7 @@
         visible = e.isIntersecting;
         if (visible && !was) run();
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     ).observe(card);
     setPhase(0);
   })();
@@ -700,11 +778,13 @@
         $$("[data-count]", e.target).forEach(countUp);
         io.unobserve(e.target);
       }),
-    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" },
   );
   $$("[data-reveal]").forEach((el) => {
     if (!el.style.getPropertyValue("--rd")) {
-      const sib = [...el.parentElement.children].filter((c) => c.hasAttribute("data-reveal"));
+      const sib = [...el.parentElement.children].filter((c) =>
+        c.hasAttribute("data-reveal"),
+      );
       el.style.setProperty("--rd", `${Math.min(5, sib.indexOf(el)) * 80}ms`);
     }
     io.observe(el);
@@ -745,7 +825,7 @@
           l.classList.toggle("bg-ink/10", on);
         });
       }),
-    { rootMargin: "-45% 0px -50% 0px" }
+    { rootMargin: "-45% 0px -50% 0px" },
   );
   NAV.forEach(([, h]) => navIO.observe($(h)));
 
@@ -767,39 +847,39 @@
     const s = keys
       .map(
         (k) =>
-          `<span class="flex items-center gap-3 text-ink/60">${icon(k).replace("<svg ", `<svg class="h-6 ${WIDE[k] ? "w-[76px]" : "w-6"}" `)}<span class="font-display text-xl tracking-tight">${esc(name(k))}</span></span>`
+          `<span class="flex items-center gap-3 text-ink/60">${icon(k).replace("<svg ", `<svg class="h-6 ${WIDE[k] ? "w-[76px]" : "w-6"}" `)}<span class="font-display text-xl tracking-tight">${esc(name(k))}</span></span>`,
       )
       .join("");
     return s + s;
   };
   $("#mq1").innerHTML = row([
-    "csharp",
-    "dotnet",
-    "laravel",
-    "odoo",
+    "javascript",
+    "typescript",
     "php",
-    "go",
-    "nodedotjs",
     "python",
     "react",
-    "nextdotjs",
-    "typescript",
-    "vuedotjs",
+    "laravel",
+    "nodedotjs",
     "tailwindcss",
-  ]);
-  $("#mq2").innerHTML = row([
-    "flutter",
-    "dart",
+    "fastapi",
+    "flask",
     "postgresql",
     "mysql",
-    "mongodb",
     "redis",
+  ]);
+  $("#mq2").innerHTML = row([
+    "scikitlearn",
+    "xgboost",
+    "tensorflow",
+    "pandas",
     "docker",
     "githubactions",
     "git",
-    "firebase",
-    "googlegemini",
+    "linux",
+    "figma",
     "jira",
+    "maplibre",
+    "websockets",
   ]);
 
   // ---------------------------------------------------------------- pointer: cursor, magnetic, tilt
@@ -816,7 +896,10 @@
       dot.style.opacity = ring.style.opacity = 1;
     });
     document.addEventListener("pointerover", (e) =>
-      ring.classList.toggle("hover", !!e.target.closest("a,button,[data-hover]"))
+      ring.classList.toggle(
+        "hover",
+        !!e.target.closest("a,button,[data-hover]"),
+      ),
     );
     (function loop() {
       rx = lerp(rx, x, 0.16);
