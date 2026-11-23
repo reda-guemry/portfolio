@@ -23,7 +23,7 @@
   --teal-400: #2dd4bf;
   --teal-500: #14b8a6;
   --teal-600: #0d9488;
-  --teal-700: #0f766e;
+  --teal-text-rgb: 15 118 110;
   --font-display: "Space Grotesk", sans-serif;
   --font-sans: "Inter", sans-serif;
   --font-mono: "Geist Mono", monospace;
@@ -37,6 +37,7 @@
   --coal-rgb: 24 32 29;
   --ink-rgb: 232 236 233;
   --dh-live-rgb: 12 34 27;
+  --teal-text-rgb: 94 234 212;
 }
 
 html {
@@ -88,6 +89,10 @@ body {
   letter-spacing: -0.045em;
 }
 
+.h2 > span {
+  color: rgb(var(--ink-rgb) / 65%);
+}
+
 .eyebrow {
   display: flex;
   align-items: center;
@@ -97,7 +102,7 @@ body {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.28em;
-  color: rgb(var(--ink-rgb) / 45%);
+  color: rgb(var(--ink-rgb) / 65%);
 }
 
 .eyebrow::after {
@@ -112,12 +117,17 @@ body {
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  color: rgb(var(--ink-rgb) / 42%);
+  color: rgb(var(--ink-rgb) / 65%);
 }
 
 .text-stroke {
   color: transparent;
   -webkit-text-stroke: 1px rgb(var(--ink-rgb) / 45%);
+}
+
+.dark .hero-surname {
+  color: rgb(var(--ink-rgb) / 65%);
+  -webkit-text-stroke-color: rgb(var(--ink-rgb) / 80%);
 }
 
 .text-stroke-dim {
@@ -139,6 +149,16 @@ body {
   box-shadow: 0 10px 40px rgb(var(--ink-rgb) / 8%);
   backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+.glass a:focus-visible {
+  outline: 2px solid rgb(var(--teal-text-rgb));
+  outline-offset: 2px;
+}
+
+.nav-link[aria-current="location"] {
+  background: rgb(var(--ink-rgb) / 10%);
+  color: var(--ink);
 }
 
 .btn-primary,
@@ -243,7 +263,7 @@ body {
   background: radial-gradient(
     ellipse at 50% 38%,
     transparent 30%,
-    rgb(244 242 237 / 72%) 78%,
+    rgb(var(--paper-rgb) / 72%) 78%,
     var(--paper) 100%
   );
 }
@@ -255,74 +275,7 @@ body {
   background-size: 32px 56px;
 }
 
-/* ------------------------------------------------------------------ loader */
-@keyframes word-in {
-  from {
-    transform: translateY(110%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.loader-word {
-  display: inline-block;
-  transform: translateY(110%);
-  animation: word-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.loader-word:nth-child(2) {
-  animation-delay: 0.12s;
-}
-
-#loader {
-  transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
-}
-
-#loader.done {
-  opacity: 0;
-  transform: scale(1.04);
-  pointer-events: none;
-}
-
-/* ---------------------------------------------------------- hero animations */
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.hero-in {
-  opacity: 0;
-  animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: calc(var(--d, 0) * 70ms + 250ms);
-}
-
-@keyframes char-in {
-  from {
-    opacity: 0;
-    transform: translateY(60%) rotate(6deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.split .ch {
-  display: inline-block;
-  opacity: 0;
-  animation: char-in 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  animation-delay: calc(var(--i, 0) * 45ms + var(--o, 0ms) + 200ms);
-}
-
+/* ------------------------------------------------------------ scroll reveal */
 [data-reveal] {
   opacity: 0;
   transform: translateY(28px);
@@ -338,10 +291,6 @@ body {
 }
 
 /* ----------------------------------------------------------------- terminal */
-.terminal {
-  background: rgb(var(--coal-rgb) / 80%);
-}
-
 @keyframes blink {
   50% {
     opacity: 0;
@@ -717,8 +666,15 @@ body {
 }
 
 .theme-toggle:focus-visible {
-  outline: 2px solid var(--teal-500);
+  outline: 2px solid rgb(var(--teal-text-rgb));
   outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
 }
 
 .theme-toggle::before {
@@ -795,6 +751,10 @@ body {
 
 /* ----------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -803,10 +763,7 @@ body {
     transition-duration: 0.01ms !important;
   }
 
-  [data-reveal],
-  .hero-in,
-  .split .ch,
-  .loader-word {
+  [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
   }

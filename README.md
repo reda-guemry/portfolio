@@ -1,40 +1,16 @@
 # Portfolio
 
-Static portfolio site for Reda Guemry. Built with plain HTML, Tailwind (CDN) and vanilla JavaScript — no build step required.
+Static portfolio for Reda Guemry. It uses HTML, CSS, and vanilla JavaScript with no build step.
 
-## Project structure
+## Preview locally
 
-```
-protfolio/
-├── index.html                 # Page markup and script/style imports
-├── assets/
-│   ├── css/
-│   │   └── style.css          # Project-specific styles (Tailwind is loaded from CDN)
-│   ├── js/
-│   │   ├── app.js             # Renders data into the page + all motion/interactions
-│   │   ├── data.js            # All portfolio content (edit this to update the site)
-│   │   ├── icons.js           # Brand icon paths (simple-icons)
-│   │   └── theme.js           # Light / dark / system toggle, saved in localStorage
-│   ├── education/             # School logos referenced in data.js
-│   ├── experience/            # Company logos and screenshots referenced in data.js
-│   └── projects/              # Project preview images referenced in data.js
-├── .gitignore
-└── inspire/                   # Local source data (me.json), git-ignored, not shipped
-```
+Run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000`.
 
-## How it works
+## Edit the portfolio
 
-- `index.html` loads the styles, then `theme.js`, `icons.js`, `data.js`, and `app.js` in that order.
-- `data.js` exposes content on `window.PORTFOLIO`; `icons.js` exposes `window.ICONS`.
-- `app.js` reads those globals and renders the sections. There is no framework or bundler.
-- The theme button in the nav cycles **light → dark → system** and stores the choice in `localStorage` under `portfolio-theme`. Theme colors are CSS variables in `style.css`, so Tailwind utilities and custom classes flip together.
-
-## Editing content
-
-All content was adapted from `inspire/me.json`. Edit `assets/js/data.js` to change text, projects, experience, skills, links, etc. Image paths in that file point at `assets/projects/`, `assets/experience/` and `assets/education/`; add your image files there when you have them.
-
-## Formatting
-
-```bash
-npx prettier --write index.html assets/js/*.js
-```
+- `index.html` defines the page structure, navigation, and section headings.
+- `assets/css/style.css` defines the layouts and light and dark palettes.
+- `assets/js/data.js` holds the projects, experience, skills, education, and contact details.
+- `assets/js/app.js` renders that content and handles project filtering and case-study links.
+- `assets/js/theme.js` applies the system, light, or dark preference and stores the selection under `portfolio-theme`.
+- `assets/js/icons.js` supplies display names for technologies listed in the content.

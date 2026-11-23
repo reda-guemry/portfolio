@@ -9,7 +9,8 @@ window.PORTFOLIO = {
     last: "Guemry",
     role: "Full Stack Web & AI Developer",
     location: "Morocco",
-    tagline: "Building scalable applications with passion and precision.",
+    tagline:
+      "I build web apps with Laravel, React, and Python, with a focus on real-time features and applied AI.",
     about: [
       "I'm a full stack web developer specializing in artificial intelligence development. I build applications with Laravel, React, Flask and FastAPI, with real-time features, secure authentication (JWT/RBAC) and machine learning integration.",
       "I'm studying Full Stack Web Development & Artificial Intelligence at YouCode (UM6P) in Safi. I've interned on a financial simulation platform at UM5R and built an applicant tracking system at Wemanity Reply. I also completed the GCI Data Science programme with the University of Tokyo and mentor young girls building mobile apps with Technovation Girls.",

@@ -99,14 +99,15 @@
     ["About", "#about"],
     ["MAINTORA", "#dockhosting"],
     ["Experience", "#experience"],
-    ["Work", "#work"],
+    ["Projects", "#work"],
     ["Skills", "#skills"],
   ];
   $("#nav-links").innerHTML = NAV.map(
     ([t, h]) =>
-      `<a href="${h}" class="nav-link rounded-full px-3.5 py-2 text-xs text-ink/60 transition hover:text-ink" data-hover>${t}</a>`,
+      `<a href="${h}" class="nav-link ${h === "#work" ? "flex" : "hidden"} min-h-11 items-center rounded-full px-3.5 py-2 text-xs text-ink/75 transition hover:text-ink md:flex md:min-h-0" data-hover>${t}</a>`,
   ).join("");
   $("#status").textContent = P.status;
+  $("#hero-role").textContent = P.role;
   $("#tagline").textContent = P.tagline;
   if (P.links.cv) {
     const a = $("#cv-link");
@@ -251,7 +252,7 @@
           <h3 class="font-display text-2xl font-semibold tracking-tight">${esc(p.name)}</h3>
           ${p.demo ? `<a href="${esc(p.demo)}" target="_blank" rel="noopener" class="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-ink/15 text-ink/70 transition group-hover:border-teal-400 group-hover:bg-teal-400 group-hover:text-night" aria-label="Open ${esc(p.name)}" data-hover>↗</a>` : ""}
         </div>
-        <p class="mt-3 text-sm leading-relaxed text-ink/55">${esc(p.desc)}</p>
+        <p class="mt-3 text-sm leading-relaxed text-ink/70">${esc(p.desc)}</p>
         <div class="mt-5 flex flex-wrap gap-1.5">${p.stack.map(chip).join("")}</div>
         ${p.source ? `<a href="${esc(p.source)}" target="_blank" rel="noopener" class="mt-5 inline-block font-mono text-xs text-teal-700 hover:underline" data-hover>Source code →</a>` : ""}
       </div>
@@ -452,135 +453,6 @@
     }, 1800);
   }
   $("#year").textContent = new Date().getFullYear();
-
-  // split hero letters
-  $$(".split").forEach((el, line) => {
-    el.innerHTML = [...el.dataset.text]
-      .map(
-        (c, i) =>
-          `<span class="ch" style="--i:${i};--o:${line * 180}ms">${c === " " ? "&nbsp;" : c}</span>`,
-      )
-      .join("");
-  });
-
-  // ---------------------------------------------------------------- preloader → hero
-  document.body.classList.add("loading");
-  const count = $("#loader-count"),
-    bar = $("#loader-bar"),
-    t0 = performance.now(),
-    DUR = REDUCED ? 200 : 1500;
-  (function load(now) {
-    const k = Math.min(1, (now - t0) / DUR),
-      e = 1 - Math.pow(1 - k, 3);
-    count.textContent = String(Math.round(e * 100)).padStart(3, "0");
-    bar.style.width = `${e * 100}%`;
-    if (k < 1) return requestAnimationFrame(load);
-    $("#loader").classList.add("done");
-    document.body.classList.remove("loading");
-    document.body.classList.add("ready");
-    setTimeout(() => $("#loader").remove(), 1100);
-    setTimeout(startTerminal, 900);
-    setTimeout(startScramble, 1600);
-  })(t0);
-
-  // ---------------------------------------------------------------- scramble role
-  function startScramble() {
-    const el = $("#scramble"),
-      words = [
-        "Full Stack Web & AI Developer",
-        "Building MAINTORA",
-        "Laravel · React · Python",
-        "Ship it. Then improve it.",
-      ],
-      chars = "!<>-_\\/[]{}—=+*^?#01";
-    let w = 0;
-    const run = () => {
-      const from = el.textContent,
-        to = words[(w = (w + 1) % words.length)],
-        len = Math.max(from.length, to.length),
-        q = [];
-      for (let i = 0; i < len; i++) {
-        const s = Math.floor(Math.random() * 20),
-          e = s + Math.floor(Math.random() * 20);
-        q.push({ f: from[i] || "", t: to[i] || "", s, e });
-      }
-      let frame = 0;
-      const tick = () => {
-        let out = "",
-          done = 0;
-        for (const c of q) {
-          if (frame >= c.e) {
-            done++;
-            out += c.t;
-          } else if (frame >= c.s)
-            out += `<span class="text-teal-600">${esc(chars[Math.floor(Math.random() * chars.length)])}</span>`;
-          else out += esc(c.f);
-        }
-        el.innerHTML = out;
-        if (done < q.length) {
-          frame++;
-          requestAnimationFrame(tick);
-        } else setTimeout(run, 2600);
-      };
-      tick();
-    };
-    if (!REDUCED) setTimeout(run, 1800);
-  }
-
-  // ---------------------------------------------------------------- hero terminal
-  function startTerminal() {
-    const el = $("#term");
-    const S = [
-      ["cmd", "whoami"],
-      [
-        "out",
-        `<span class="text-ink">${esc(P.name.toLowerCase())}</span> — full stack &amp; ai developer · ${esc(P.location.toLowerCase())}`,
-      ],
-      ["cmd", "cat stack.txt"],
-      [
-        "out",
-        `<span class="text-ink/55">backend </span> Laravel · FastAPI · Flask · Node.js\n<span class="text-ink/55">frontend</span> React · TypeScript · Tailwind · Livewire\n<span class="text-ink/55">data    </span> PostgreSQL · MySQL · Redis · Pandas\n<span class="text-ink/55">ai      </span> Scikit-learn · XGBoost · TensorFlow\n<span class="text-ink/55">ship    </span> Docker · GitHub Actions · Git`,
-      ],
-      ["cmd", "git push"],
-      [
-        "out",
-        `<span class="text-ink/45">→ Pushing MAINTORA</span>\n<span class="text-teal-700">✓ Live at https://github.com/reda-guemry/MAINTORA</span>`,
-      ],
-      ["cmd", "echo $STATUS"],
-      [
-        "out",
-        `<span class="text-teal-700">${esc(P.status.toLowerCase())} ✦</span>`,
-      ],
-    ];
-    let html = "",
-      i = 0;
-    const prompt = `<span class="text-teal-600">➜</span> <span class="text-sky-600">~</span> `;
-    const next = () => {
-      if (i >= S.length) {
-        el.innerHTML = html + prompt + `<span class="caret"></span>`;
-        return;
-      }
-      const [kind, text] = S[i++];
-      if (kind === "out") {
-        html += text + "\n";
-        el.innerHTML = html + `<span class="caret"></span>`;
-        return setTimeout(next, REDUCED ? 0 : 450);
-      }
-      let c = 0;
-      const type = () => {
-        el.innerHTML =
-          html +
-          prompt +
-          `<span class="text-ink">${esc(text.slice(0, c))}</span><span class="caret"></span>`;
-        if (c++ < text.length)
-          return setTimeout(type, REDUCED ? 0 : 45 + Math.random() * 60);
-        html += prompt + `<span class="text-ink">${esc(text)}</span>\n`;
-        setTimeout(next, REDUCED ? 0 : 260);
-      };
-      type();
-    };
-    next();
-  }
 
   // ---------------------------------------------------------------- hero canvas: flow field
   (() => {
@@ -799,14 +671,9 @@
     })(t1);
   }
 
-  const nav = $("#nav"),
-    tl = $("#timeline"),
+  const tl = $("#timeline"),
     tlFill = $("#tl-fill");
-  let lastY = scrollY;
   const onScroll = () => {
-    const y = scrollY;
-    nav.style.transform = y > lastY && y > 160 ? "translateY(-140%)" : "none";
-    lastY = y;
     const r = tl.getBoundingClientRect(),
       k = Math.min(1, Math.max(0, (innerHeight * 0.6 - r.top) / r.height));
     tlFill.style.height = `${k * (r.height - 16)}px`;
@@ -814,20 +681,20 @@
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   // highlight the nav link of the section in the middle of the screen
-  const links = $$(".nav-link");
+  const links = $$('#nav a[href^="#"]');
   const navIO = new IntersectionObserver(
     (es) =>
       es.forEach((e) => {
         if (!e.isIntersecting) return;
         links.forEach((l) => {
           const on = l.getAttribute("href") === `#${e.target.id}`;
-          l.classList.toggle("text-ink", on);
-          l.classList.toggle("bg-ink/10", on);
+          if (on) l.setAttribute("aria-current", "location");
+          else l.removeAttribute("aria-current");
         });
       }),
     { rootMargin: "-45% 0px -50% 0px" },
   );
-  NAV.forEach(([, h]) => navIO.observe($(h)));
+  $$("main > section[id]").forEach((section) => navIO.observe(section));
 
   // clock (Morocco)
   const clock = $("#clock");
