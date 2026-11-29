@@ -50,4 +50,49 @@
       }
     });
   }
+
+  const heroWords = document.querySelectorAll(".hero .word");
+
+  heroWords.forEach((word) => {
+    const text = word.textContent;
+    word.setAttribute("aria-label", text);
+    word.replaceChildren(...[...text].map((char, i) => {
+      const span = document.createElement("span");
+      span.textContent = char;
+      span.style.setProperty("--i", i);
+      span.setAttribute("aria-hidden", "true");
+      return span;
+    }));
+
+    const activate = () => {
+      heroWords.forEach((other) => other.setAttribute("aria-pressed", String(other === word)));
+      word.classList.add("play");
+    };
+
+    word.addEventListener("pointerenter", activate);
+    word.addEventListener("focus", activate);
+    word.addEventListener("click", activate);
+    word.addEventListener("pointerleave", () => {
+      word.setAttribute("aria-pressed", "false");
+      word.classList.remove("play");
+    });
+    word.addEventListener("animationend", (event) => {
+      if (event.target === word.lastElementChild) word.classList.remove("play");
+    });
+  });
+
+  const heroVisual = document.querySelector(".hero-visual");
+  const heroArt = heroVisual.querySelector("img");
+
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    heroVisual.addEventListener("pointermove", (event) => {
+      const box = heroVisual.getBoundingClientRect();
+      const x = (event.clientX - box.left - box.width / 2) * .06;
+      const y = (event.clientY - box.top - box.height / 2) * .06;
+      heroArt.style.translate = `${x}px ${y}px`;
+    });
+    heroVisual.addEventListener("pointerleave", () => {
+      heroArt.style.translate = "";
+    });
+  }
 })();
