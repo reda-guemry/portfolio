@@ -1,16 +1,16 @@
-# Portfolio
+# Reda Guemry’s portfolio
 
-Static portfolio for Reda Guemry. It uses HTML, CSS, and vanilla JavaScript with no build step.
+A static portfolio for a full-stack web and AI developer. It uses HTML, CSS and JavaScript with locally served assets.
 
-## Preview locally
+## Local preview
 
 Run `python3 -m http.server 8000` from the repository root and open `http://localhost:8000`.
 
-## Edit the portfolio
+## Content and interactions
 
-- `index.html` defines the page structure, navigation, and section headings.
-- `assets/css/style.css` defines the layouts and light and dark palettes.
-- `assets/js/data.js` holds the projects, experience, skills, education, and contact details.
-- `assets/js/app.js` renders that content and handles project filtering and case-study links.
-- `assets/js/theme.js` applies the system, light, or dark preference and stores the selection under `portfolio-theme`.
-- `assets/js/icons.js` supplies display names for technologies listed in the content.
+- `index.html` contains the introduction, selected projects and case studies, experience, education and contact links.
+- `assets/css/style.css` defines the responsive layout, typography, color tokens and reusable components.
+- `assets/js/theme.js` handles the system, light and dark theme options. `assets/js/app.js` highlights the current section in the header and lets visitors copy the email address.
+- `assets/images/terracotta-study.webp` and `assets/projects/maintora.webp` are generated editorial illustrations.
+
+The browser loads the portfolio directly, so any static host can serve `index.html` and `assets/`.

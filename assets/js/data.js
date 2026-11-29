@@ -57,6 +57,8 @@ window.PORTFOLIO = {
   // Each role is a small case study: brief → what I built (grouped) → stack.
   experience: [
     {
+      id: "um5r",
+      organization: "UM5R",
       role: "Full Stack Web & AI Developer Intern",
       type: "Internship",
       company: "Centre d'Ingénierie et d'Innovation Pédagogique — UM5R",
@@ -93,6 +95,8 @@ window.PORTFOLIO = {
       stack: ["fastapi", "react", "typescript", "postgresql", "python", "docker"],
     },
     {
+      id: "wemanity-reply",
+      organization: "Wemanity Reply",
       role: "Full Stack Web Developer Intern",
       type: "Internship",
       company: "Wemanity Reply",
@@ -233,6 +237,29 @@ window.PORTFOLIO = {
       hue: 120,
     },
   ],
+
+  caseNotes: {
+    "fair-nest": [["What I built", [
+      "Shared housing spaces with member management and an admin dashboard",
+      "Expense tracking with automatic reimbursement calculations",
+      "Real-time chat powered by Laravel Reverb",
+    ]]],
+    jobmutch: [["What I built", [
+      "A professional network connecting recruiters and candidates",
+      "Role and permission management with Spatie",
+      "Livewire interfaces and real-time chat through Laravel Reverb",
+    ]]],
+    "club-edge": [["What I built", [
+      "Admin and member interfaces for managing clubs and events",
+      "Object-oriented PHP with MVC and repository and service patterns",
+      "Protections against XSS, CSRF and SQL injection",
+    ]]],
+    "tachkila-v2": [["What I built", [
+      "Squad, lineup and match pages for Atlas FC",
+      "A 4-4-2 lineup built on the club’s earlier lineup page",
+      "Shared data across pages through browser localStorage",
+    ]]],
+  },
 
   skills: [
     {
