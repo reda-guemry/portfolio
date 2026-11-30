@@ -142,9 +142,8 @@
     el("text", { class: "cap", x: points.at(-1).x + 40, y: points.at(-1).y + 40 }, map).textContent = "Start";
 
     const marker = el("g", { class: "marker" }, map);
-    el("circle", { cy: -44, r: 18 }, marker);
-    el("text", { class: "initial", y: -39 }, marker).textContent = "R";
-    el("path", { d: "M-9 -23 L0 -15 L9 -23" }, marker);
+    el("image", { href: "assets/me/header.png", x: -20, y: -72, width: 40, height: 54 }, marker);
+    el("path", { d: "M-9 -18 L0 -10 L9 -18" }, marker);
 
     let current = -1;
     let pos = null;

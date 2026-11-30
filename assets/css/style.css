@@ -564,8 +564,6 @@ img { display: block; max-width: 100%; }
 .tile.on .top, .tile.on .edge { stroke: var(--accent); }
 .tile text, .cap { font-size: 10px; fill: var(--muted); text-anchor: middle; }
 .tile.on text { fill: var(--accent); font-weight: 700; }
-.marker circle { fill: var(--surface); stroke: var(--line); }
-.marker .initial { font: 700 15px/1 var(--font-body); fill: var(--text); text-anchor: middle; }
 .marker path { fill: none; stroke: var(--text); stroke-width: 1.5; }
 
 .index { display: grid; gap: 4px; margin: 24px 0 0; padding: 0; list-style: none; }
