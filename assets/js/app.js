@@ -96,6 +96,71 @@
     });
   }
 
+  const projectData = window.PORTFOLIO?.projects;
+  const filters = document.getElementById("filters");
+  const projectGrid = document.getElementById("projects");
+
+  if (projectData?.length && filters && projectGrid) {
+    const catNames = { fullstack: "Full stack", ai: "AI", frontend: "Frontend", apps: "Apps & games" };
+    const techNames = {
+      html5: "HTML", css: "CSS", scikitlearn: "scikit-learn", tailwindcss: "Tailwind CSS",
+      javascript: "JavaScript", typescript: "TypeScript", postgresql: "PostgreSQL", php: "PHP",
+    };
+    const tech = (name) => techNames[name] ?? name[0].toUpperCase() + name.slice(1);
+    const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const initials = (name) => name.replace(/[^A-Za-z ]/g, "").split(/\s+/).filter(Boolean)
+      .map((word) => word[0]).join("").slice(0, 2).toUpperCase();
+    const caseStudy = (name) => {
+      const groups = window.PORTFOLIO.caseNotes?.[slug(name)];
+      if (!groups) return "";
+      const body = groups.map(([title, points]) =>
+        `<div><dt>${title}</dt>${points.map((point) => `<dd>${point}</dd>`).join("")}</div>`).join("");
+      return `<details class="case-study"><summary>Read case study</summary><dl>${body}</dl></details>`;
+    };
+
+    projectGrid.innerHTML = projectData.map((project) => {
+      const notes = caseStudy(project.name);
+      const source = project.source
+        ? `<a class="text-link" href="${project.source}" aria-label="View source for ${project.name} on GitHub">View source <span aria-hidden="true">↗</span></a>`
+        : "";
+      return `
+      <article class="project-card" data-cat="${project.cat.join(" ")}">
+        <div class="project-art" style="--hue:${project.hue}">
+          ${project.image
+            ? `<img src="${project.image}" alt="" loading="lazy" decoding="async">`
+            : `<span class="project-initials" aria-hidden="true">${initials(project.name)}</span>`}
+        </div>
+        <div class="project-copy">
+          <p class="eyebrow project-meta"><span>${project.cat.map((cat) => catNames[cat]).join(" · ")}</span><span>${project.year}</span></p>
+          <h3>${project.name}</h3>
+          <p>${project.desc}</p>
+          <ul class="tags" aria-label="Technologies">${project.stack.slice(0, 4).map((item) => `<li>${tech(item)}</li>`).join("")}</ul>
+          ${notes || source ? `<div class="project-actions">${notes}${source}</div>` : ""}
+        </div>
+      </article>`;
+    }).join("");
+
+    const cards = [...projectGrid.children];
+    const groups = [["all", "All"], ...Object.entries(catNames)];
+    const count = (cat) => cat === "all"
+      ? cards.length
+      : cards.filter((card) => card.dataset.cat.split(" ").includes(cat)).length;
+
+    filters.innerHTML = groups.map(([cat, label], i) =>
+      `<button class="filter-button" type="button" data-filter="${cat}" aria-pressed="${i === 0}">${label}<span>${count(cat)}</span></button>`).join("");
+
+    filters.addEventListener("click", (event) => {
+      const button = event.target.closest(".filter-button");
+      if (!button) return;
+      const cat = button.dataset.filter;
+      filters.querySelectorAll(".filter-button").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      cards.forEach((card) => {
+        card.hidden = cat !== "all" && !card.dataset.cat.split(" ").includes(cat);
+      });
+    });
+    projectGrid.addEventListener("toggle", scheduleNavigationUpdate, true);
+  }
+
   const chapters = [...document.querySelectorAll(".chapter")];
 
   if (chapters.length) {

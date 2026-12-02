@@ -56,44 +56,7 @@ window.PORTFOLIO = {
 
   // Each role is a small case study: brief → what I built (grouped) → stack.
   experience: [
-    {
-      id: "um5r",
-      organization: "UM5R",
-      role: "Full Stack Web & AI Developer Intern",
-      type: "Internship",
-      company: "Centre d'Ingénierie et d'Innovation Pédagogique — UM5R",
-      place: "Rabat, Morocco",
-      period: "May – Jul 2026",
-      duration: "3 months",
-      logo: "assets/experience/um5.png",
-      image: "assets/experience/um5.png",
-      site: "Financial simulation platform",
-      brief:
-        "A financial simulation platform built at UM5R's engineering and pedagogical innovation centre — real-time collaboration, role-based access control and machine learning working together in one product.",
-      sections: [
-        [
-          "Backend & real time",
-          [
-            "Built backend features with FastAPI and React/TypeScript interfaces",
-            "Implemented real-time communication with WebSockets",
-            "Integrated JWT/RBAC authentication and access control",
-          ],
-        ],
-        [
-          "Data & AI",
-          [
-            "Designed the PostgreSQL data model",
-            "Contributed to the integration of machine learning models",
-          ],
-        ],
-        [
-          "Delivery",
-          ["Containerised services with Docker", "TypeScript interfaces on the frontend"],
-        ],
-      ],
-      highlights: [],
-      stack: ["fastapi", "react", "typescript", "postgresql", "python", "docker"],
-    },
+
     {
       id: "wemanity-reply",
       organization: "Wemanity Reply",
@@ -136,6 +99,45 @@ window.PORTFOLIO = {
       highlights: [],
       stack: ["python", "flask", "postgresql", "javascript", "tailwindcss", "git"],
     },
+    {
+      id: "um5r",
+      organization: "UM5R",
+      role: "Full Stack Web & AI Developer Intern",
+      type: "Internship",
+      company: "Centre d'Ingénierie et d'Innovation Pédagogique — UM5R",
+      place: "Rabat, Morocco",
+      period: "May – Jul 2026",
+      duration: "3 months",
+      logo: "assets/experience/um5.png",
+      image: "assets/experience/um5.png",
+      site: "Financial simulation platform",
+      brief:
+        "A financial simulation platform built at UM5R's engineering and pedagogical innovation centre — real-time collaboration, role-based access control and machine learning working together in one product.",
+      sections: [
+        [
+          "Backend & real time",
+          [
+            "Built backend features with FastAPI and React/TypeScript interfaces",
+            "Implemented real-time communication with WebSockets",
+            "Integrated JWT/RBAC authentication and access control",
+          ],
+        ],
+        [
+          "Data & AI",
+          [
+            "Designed the PostgreSQL data model",
+            "Contributed to the integration of machine learning models",
+          ],
+        ],
+        [
+          "Delivery",
+          ["Containerised services with Docker", "TypeScript interfaces on the frontend"],
+        ],
+      ],
+      highlights: [],
+      stack: ["fastapi", "react", "typescript", "postgresql", "python", "docker"],
+    },
+    
   ],
 
   // Featured on its own section.
@@ -180,6 +182,7 @@ window.PORTFOLIO = {
       cat: ["fullstack"],
       demo: "",
       source: "https://github.com/reda-guemry/MAINTORA",
+      image: "assets/projects/maintora.webp",
       hue: 174,
     },
     {
@@ -236,9 +239,29 @@ window.PORTFOLIO = {
       demo: "",
       hue: 120,
     },
+    {
+      name: "Telco Churn",
+      desc: "Machine learning project that groups telecom customers by profile and estimates their likelihood of leaving.",
+      year: "2026",
+      stack: ["python", "scikitlearn", "mlflow", "streamlit"],
+      cat: ["ai"],
+      demo: "",
+      source: "https://github.com/reda-guemry/telco-customer-segmentation-churn",
+      hue: 210,
+    },
   ],
 
   caseNotes: {
+    maintora: [["Case study", [
+      "Problem: maintenance teams coordinate scheduled work, equipment faults and repair requests across several roles.",
+      "My contribution: I worked on the React and Laravel application, including preventive maintenance plans, task assignment and technician checklists.",
+      "Result: technicians complete checklists and report anomalies, while supervisors follow the work and locate equipment on an interactive map.",
+    ]]],
+    "telco-churn": [["Case study", [
+      "Problem: a large customer dataset is hard to act on without knowing which groups exist and who is at risk of leaving.",
+      "My contribution: I built reproducible training workflows, compared clustering and classification models and tracked experiments in MLflow.",
+      "Result: a Streamlit dashboard takes a customer profile and returns a segment and an estimated churn probability.",
+    ]]],
     "fair-nest": [["What I built", [
       "Shared housing spaces with member management and an admin dashboard",
       "Expense tracking with automatic reimbursement calculations",
