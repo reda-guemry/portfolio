@@ -74,7 +74,9 @@
     word.addEventListener("click", activate);
     word.addEventListener("pointerleave", () => {
       word.setAttribute("aria-pressed", "false");
-      word.classList.remove("play");
+    });
+    word.addEventListener("blur", () => {
+      word.setAttribute("aria-pressed", "false");
     });
     word.addEventListener("animationend", (event) => {
       if (event.target === word.lastElementChild) word.classList.remove("play");
@@ -141,10 +143,10 @@
     }).join("");
 
     const cards = [...projectGrid.children];
-    const groups = [["all", "All"], ...Object.entries(catNames)];
     const count = (cat) => cat === "all"
       ? cards.length
       : cards.filter((card) => card.dataset.cat.split(" ").includes(cat)).length;
+    const groups = [["all", "All"], ...Object.entries(catNames).filter(([cat]) => count(cat))];
 
     filters.innerHTML = groups.map(([cat, label], i) =>
       `<button class="filter-button" type="button" data-filter="${cat}" aria-pressed="${i === 0}">${label}<span>${count(cat)}</span></button>`).join("");

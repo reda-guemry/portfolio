@@ -64,7 +64,7 @@ window.PORTFOLIO = {
       type: "Internship",
       company: "Wemanity Reply",
       place: "Casablanca, Morocco",
-      period: "May – Sep 2026",
+      period: "May 2026 – September 2026",
       duration: "5 months",
       logo: "assets/experience/wemnity_reply.png",
       image: "assets/experience/wemnity_reply.png",
@@ -106,7 +106,7 @@ window.PORTFOLIO = {
       type: "Internship",
       company: "Centre d'Ingénierie et d'Innovation Pédagogique — UM5R",
       place: "Rabat, Morocco",
-      period: "May – Jul 2026",
+      period: "May 2026 – July 2026",
       duration: "3 months",
       logo: "assets/experience/um5.png",
       image: "assets/experience/um5.png",
@@ -231,15 +231,6 @@ window.PORTFOLIO = {
       hue: 32,
     },
     {
-      name: "Tachkila v2",
-      desc: "Football club management app for Atlas FC: squad, 4-4-2 lineup and match pages sharing data through localStorage.",
-      year: "2026",
-      stack: ["html5", "css", "javascript"],
-      cat: ["apps", "frontend"],
-      demo: "",
-      hue: 120,
-    },
-    {
       name: "Telco Churn",
       desc: "Machine learning project that groups telecom customers by profile and estimates their likelihood of leaving.",
       year: "2026",
@@ -256,6 +247,16 @@ window.PORTFOLIO = {
       "Problem: maintenance teams coordinate scheduled work, equipment faults and repair requests across several roles.",
       "My contribution: I worked on the React and Laravel application, including preventive maintenance plans, task assignment and technician checklists.",
       "Result: technicians complete checklists and report anomalies, while supervisors follow the work and locate equipment on an interactive map.",
+    ]]],
+    talentacquisition: [["What I built", [
+      "A complete applicant tracking system to centralise the recruitment process",
+      "An interactive Kanban pipeline with drag and drop and an online CV viewer",
+      "600 job postings annotated in Label Studio for a job–candidate matching model",
+    ]]],
+    "financial-simulation-platform": [["What I built", [
+      "FastAPI backend features and React/TypeScript interfaces for a financial simulation",
+      "Real-time WebSocket communication with JWT and role-based access control",
+      "A PostgreSQL data model, Docker services and integrated machine learning models",
     ]]],
     "telco-churn": [["Case study", [
       "Problem: a large customer dataset is hard to act on without knowing which groups exist and who is at risk of leaving.",
@@ -276,11 +277,6 @@ window.PORTFOLIO = {
       "Admin and member interfaces for managing clubs and events",
       "Object-oriented PHP with MVC and repository and service patterns",
       "Protections against XSS, CSRF and SQL injection",
-    ]]],
-    "tachkila-v2": [["What I built", [
-      "Squad, lineup and match pages for Atlas FC",
-      "A 4-4-2 lineup built on the club’s earlier lineup page",
-      "Shared data across pages through browser localStorage",
     ]]],
   },
 
